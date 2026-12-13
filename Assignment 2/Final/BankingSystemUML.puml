@@ -1,0 +1,45 @@
+@startuml
+title Group 5 Banking System
+skinparam classAttributeIconSize 0
+abstract class Account { - accountNumber : String
+- accountHolder : String
+# balance : double
+- transactionHistory : List<Transaction>
++ deposit(amount : double) : void
+{abstract} + withdraw(amount : double) : boolean
+{abstract} + calculateInterest() : double }
+class SavingsAccount { - annualInterestRate : double
+- minimumBalance : double
++ withdraw(amount) : boolean
++ calculateInterest() : double }
+class CurrentAccount { - overdraftLimit : double
++ withdraw(amount) : boolean
++ calculateInterest() : double }
+class FixedDepositAccount { - annualInterestRate : double
+- maturityPeriodMonths : int
+- openingDate : LocalDate
++ withdraw(amount) : boolean
++ calculateInterest() : double }
+class Transaction { - transactionId : String
+- transactionType : TransactionType
+- amount : double
+- dateTime : LocalDateTime
+- description : String }
+enum TransactionType { DEPOSIT
+WITHDRAWAL
+INTEREST_CREDIT }
+class BankService
+interface BankRepository
+class MySqlBankRepository
+class DatabaseConnection
+class Main
+Account <|-- SavingsAccount
+Account <|-- CurrentAccount
+Account <|-- FixedDepositAccount
+Account "1" *-- "0..*" Transaction
+Transaction --> TransactionType
+BankRepository <|.. MySqlBankRepository
+BankService --> BankRepository
+MySqlBankRepository ..> DatabaseConnection
+Main ..> BankService
+@enduml
